@@ -6,6 +6,7 @@ from app.schemas import clubs as schemas
 from app.services.clubs.players import TransfermarktClubPlayers
 from app.services.clubs.profile import TransfermarktClubProfile
 from app.services.clubs.search import TransfermarktClubSearch
+from app.services.clubs.transfers import TransfermarktClubTransfers
 
 router = APIRouter()
 
@@ -29,3 +30,9 @@ def get_club_players(club_id: str, season_id: Optional[str] = None) -> dict:
     tfmkt = TransfermarktClubPlayers(club_id=club_id, season_id=season_id)
     club_players = tfmkt.get_club_players()
     return club_players
+
+
+@router.get("/{club_id}/transfers", response_model=schemas.ClubTransfers, response_model_exclude_none=True)
+def get_club_transfers(club_id: str, season_id: Optional[str] = None) -> dict:
+    tfmkt = TransfermarktClubTransfers(club_id=club_id, season_id=season_id)
+    return tfmkt.get_club_transfers()
